@@ -1,0 +1,83 @@
+name: Suggest a new area
+description: Propose a part of Vancouver to add to the map
+title: "[Area] "
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping Tiny Vancouver. No code is needed.
+
+        **How it works**
+        1. Describe the area and the open data that covers it.
+        2. The repository owner reviews it.
+        3. The owner checks sources and approves any map changes.
+
+        Please leave out claims about any business and personal details about anyone.
+  - type: input
+    id: area_name
+    attributes:
+      label: Area name
+      placeholder: Strathcona
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: The streets or shoreline that bound the area on each side
+    validations:
+      required: true
+  - type: input
+    id: coordinates
+    attributes:
+      label: Map coordinates
+      description: Latitude and longitude of a point near the middle. Right click the spot in any web map to copy them.
+      placeholder: "49.2827, -123.1207"
+    validations:
+      required: true
+  - type: dropdown
+    id: continuity
+    attributes:
+      label: Continuity
+      description: How the area sits next to what is already on the map
+      options:
+        - It touches an area already on the map
+        - It stands apart from the current map
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: neighbour
+    attributes:
+      label: Neighbouring area
+      description: If it touches the current map, name the area and the shared street
+  - type: input
+    id: data_url
+    attributes:
+      label: Data source link
+      description: A public web address for building footprints or heights that cover the area
+    validations:
+      required: true
+  - type: input
+    id: data_licence
+    attributes:
+      label: Data licence
+      description: The licence shown at the data source. Write unknown if none is shown.
+      placeholder: Open Government Licence Vancouver
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Gaps in the data, landmarks worth care, or the date the data was published
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Please confirm
+      options:
+        - label: This form holds no sensitive personal details about anyone and no claims about any business
+          required: true
+        - label: I understand the repository owner reviews this before anything changes
+          required: true

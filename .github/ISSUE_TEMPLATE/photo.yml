@@ -1,0 +1,104 @@
+name: Share a photo
+description: Point us to a public photo of a Vancouver street or building
+title: "[Photo] "
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping Tiny Vancouver. No code is needed.
+
+        **How it works**
+        1. Fill in this form with a link to a photo that is already public.
+        2. The repository owner reviews it.
+        3. The owner checks sources and approves any map changes.
+
+        Please share links only. Do not attach or upload image files here.
+  - type: input
+    id: source_url
+    attributes:
+      label: Public source link
+      description: A web address anyone can open without signing in
+    validations:
+      required: true
+  - type: dropdown
+    id: ownership
+    attributes:
+      label: Ownership or permission
+      options:
+        - I took this photo
+        - The photographer gave me permission to share it
+        - It is published under an open licence
+        - It is in the public domain
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence
+      description: The licence shown at the source. Write unknown if none is shown.
+      placeholder: CC BY 4.0
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Photographer credit
+      description: Name or handle exactly as the photographer wants it shown
+    validations:
+      required: true
+  - type: input
+    id: capture_date
+    attributes:
+      label: Capture date
+      description: The day the photo was taken. A month or year is fine if that is all you know.
+      placeholder: "2026-08-14"
+    validations:
+      required: true
+  - type: dropdown
+    id: direction
+    attributes:
+      label: Direction the camera faces
+      options:
+        - North
+        - Northeast
+        - East
+        - Southeast
+        - South
+        - Southwest
+        - West
+        - Northwest
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: street
+    attributes:
+      label: Street or block
+      description: The street and cross street shown in the photo
+      placeholder: Water Street at Cambie Street
+    validations:
+      required: true
+  - type: input
+    id: footprint_id
+    attributes:
+      label: Footprint ID
+      description: Select a building on the map and look for Footprint. Leave blank if it is missing.
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy and EXIF**
+        Photos can carry hidden EXIF data such as GPS position, device details and exact time. Please look at the public copy you are linking to and make sure it shows nothing you want kept private.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Please confirm
+      options:
+        - label: The photo shows no identifiable faces, licence plates or views into private homes
+          required: true
+        - label: I have checked the hidden EXIF data on the public copy
+          required: true
+        - label: This form holds no sensitive personal details about anyone and no claims about any business
+          required: true
+        - label: I understand the repository owner reviews this before anything changes
+          required: true

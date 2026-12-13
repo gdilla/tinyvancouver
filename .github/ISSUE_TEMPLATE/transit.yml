@@ -1,0 +1,102 @@
+name: Suggest a transit update
+description: Add or correct a transit line, station or stop on the map
+title: "[Transit] "
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping Tiny Vancouver. No code is needed.
+
+        **How it works**
+        1. Tell us what to add or correct and how you know.
+        2. The repository owner reviews it.
+        3. The owner checks sources and approves any map changes.
+
+        Please leave out claims about any business and personal details about anyone.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - SkyTrain
+        - SeaBus
+        - Bus
+        - West Coast Express
+        - Ferry
+        - Cycling route
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What to add or correct
+      description: Name the line, station or stop and say what looks wrong or missing
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        **Freshness**
+        A fixed layout such as a route line or station changes rarely. A timetable, detour or closure goes out of date quickly. Please tell us which kind this is so we can treat it the right way.
+  - type: dropdown
+    id: freshness
+    attributes:
+      label: Kind of information
+      options:
+        - Fixed layout such as a route line, station or stop
+        - Published timetable
+        - Live or temporary such as a detour or closure
+    validations:
+      required: true
+  - type: input
+    id: checked_date
+    attributes:
+      label: Date checked
+      description: The day you saw it or the day the source was published
+      placeholder: "2026-08-14"
+    validations:
+      required: true
+  - type: input
+    id: coordinates
+    attributes:
+      label: Map coordinates
+      description: Latitude and longitude. Right click the spot in any web map to copy them.
+      placeholder: "49.2827, -123.1207"
+    validations:
+      required: true
+  - type: dropdown
+    id: basis
+    attributes:
+      label: Observed or inferred
+      description: Tell us how you know
+      options:
+        - Observed in person
+        - Inferred from a map, feed or record
+        - Some of each
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Source link
+      description: A public web address that supports this. Write none if you only saw it in person.
+    validations:
+      required: true
+  - type: input
+    id: data_licence
+    attributes:
+      label: Source licence
+      description: The licence shown at the source. Write unknown if none is shown.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Please confirm
+      options:
+        - label: This form holds no sensitive personal details about anyone and no claims about any business
+          required: true
+        - label: I understand the repository owner reviews this before anything changes
+          required: true
