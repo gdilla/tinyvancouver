@@ -15,7 +15,7 @@ body:
   - type: input
     id: footprint_id
     attributes:
-      label: Footprint ID
+      label: Building ID
       description: Filled in when you open the report from a building on the map.
   - type: input
     id: coordinates
