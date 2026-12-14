@@ -6,76 +6,24 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping Tiny Vancouver. No code is needed.
-
-        **How it works**
-        1. Tell us what looks wrong and how you know.
-        2. The repository owner reviews it.
-        3. The owner checks sources and approves any map changes.
-
-        Please describe the building only. Leave out claims about any business in it and personal details about anyone.
+        This report and its attachments are public. Leave out private information and business claims.
   - type: textarea
     id: problem
     attributes:
-      label: What looks wrong
-      description: Height, shape, roof, colour, position, a missing building or one that is gone
-    validations:
-      required: true
-  - type: textarea
-    id: map_draft
-    attributes:
-      label: Optional map draft
-      description: Paste the JSON from Suggest a correction if you used it. Check for private details before posting.
-      render: json
+      label: What should we change?
+      description: Tell us what looks wrong and share any evidence you have. Drop a screenshot or photo into this box to attach it.
   - type: input
     id: footprint_id
     attributes:
       label: Footprint ID
-      description: Select a building on the map and look for Footprint. Leave blank if it is missing.
+      description: Filled in when you open the report from a building on the map.
   - type: input
     id: coordinates
     attributes:
       label: Map link or coordinates
-      description: Use Share a postcard → Copy map link, or paste the latitude and longitude. A localhost link works only on your computer, so paste just its coordinates.
       placeholder: "49.2827, -123.1207"
-    validations:
-      required: true
   - type: input
     id: street
     attributes:
       label: Street or block
       placeholder: Water Street at Cambie Street
-  - type: dropdown
-    id: basis
-    attributes:
-      label: Observed or inferred
-      description: Tell us how you know
-      options:
-        - Observed in person
-        - Inferred from a photo, map or record
-        - Some of each
-    validations:
-      required: true
-  - type: input
-    id: source_url
-    attributes:
-      label: Source link
-      description: A public web address that supports the correction. Write none if you only saw it in person.
-    validations:
-      required: true
-  - type: textarea
-    id: evidence
-    attributes:
-      label: Evidence
-      description: What the source shows or what you saw, and the date. Text and links only please.
-    validations:
-      required: true
-  - type: checkboxes
-    id: confirm
-    attributes:
-      label: Please confirm
-      options:
-        - label: This form holds no sensitive personal details about anyone and no claims about any business
-          required: true
-        - label: I understand the repository owner reviews this before anything changes
-          required: true
