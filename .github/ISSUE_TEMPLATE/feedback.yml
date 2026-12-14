@@ -1,47 +1,20 @@
 name: Give map feedback
-description: Report a bug, a confusing control or a suggestion for the viewer
+description: Report a bug, a confusing control or an idea for the map
 title: "[Feedback] "
 labels: ["needs-triage"]
 body:
   - type: markdown
     attributes:
       value: |
-        Search existing reports first. For a building, photo, area or transit correction, choose its dedicated form instead.
-        This report is public. Leave out contact information, private locations, credentials, business claims and attachments.
-  - type: dropdown
-    id: topic
-    attributes:
-      label: What part of the map?
-      options:
-        - Finding places and getting around
-        - Layers, controls or accessibility
-        - Sharing or exports
-        - Loading or performance
-        - Something else
-    validations:
-      required: true
+        This report and its attachments are public. Leave out private information and business claims.
   - type: textarea
     id: experience
     attributes:
-      label: What were you trying to do?
-      description: Include the steps you tried and what happened. For a new idea, tell us what is hard to do today.
-    validations:
-      required: true
-  - type: textarea
-    id: expected
-    attributes:
-      label: What would you like to happen?
-    validations:
-      required: true
+      label: What would you like us to know?
+      description: Tell us what happened or what you would like to change. You can drag in a screenshot or add a map link if it helps.
   - type: input
     id: environment
     attributes:
       label: Device and browser
+      description: Useful for display or loading problems.
       placeholder: iPhone, Safari
-  - type: checkboxes
-    id: public
-    attributes:
-      label: Before posting
-      options:
-        - label: I have checked this public report for sensitive information and private claims.
-          required: true
